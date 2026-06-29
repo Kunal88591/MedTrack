@@ -1,0 +1,15 @@
+# MedTrack — Quick Start Commands
+
+## 1. Start everything
+docker compose up --build -d
+
+## 2. Run migrations (wait ~5s after step 1 for DB to be healthy)
+docker compose exec app python scripts/run_migrations.py
+
+## 3. Run ETL pipeline
+docker compose exec app python scripts/run_etl.py
+
+## 4. Test endpoints
+curl http://localhost:8000/health
+curl http://localhost:8000/patients
+curl "http://localhost:8000/vitals/aggregate?patient_id=1"
